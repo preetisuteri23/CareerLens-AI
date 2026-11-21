@@ -1,0 +1,272 @@
+
+import json
+import re
+
+from pathlib import Path
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+
+# Load cleaned IT job dataset
+jobs_path = Path("data/processed/it_jobs_clean.json")
+
+with open(jobs_path, "r", encoding="utf-8") as file:
+    jobs = json.load(file)
+
+print("CareerLens AI - Job Matching Engine")
+print("-" * 45)
+
+print("Total jobs loaded:", len(jobs))
+
+if jobs:
+    print("\nFirst job details:")
+    print("Title:", jobs[0].get("title"))
+    print("Company:", jobs[0].get("company"))
+    print("Location:", jobs[0].get("location"))
+
+
+
+# Prepare searchable text for each job
+job_texts = []
+
+for job in jobs:
+    title = job.get("title", "")
+    description = job.get("description", "")
+    job_function = job.get("job_function", "")
+    industry = job.get("industry", "")
+
+    combined_job_text = " ".join([
+        str(title),
+        str(description),
+        str(job_function),
+        str(industry)
+    ])
+
+    job_texts.append(combined_job_text)
+
+print("\nJob descriptions prepared successfully.")
+print("Total searchable job descriptions:", len(job_texts))
+
+
+
+# Convert job descriptions into TF-IDF vectors
+vectorizer = TfidfVectorizer(
+    stop_words="english",
+    max_features=10000,
+    ngram_range=(1, 2),
+    sublinear_tf=True
+)
+
+job_vectors = vectorizer.fit_transform(job_texts)
+
+print("\nTF-IDF vectorization completed.")
+print("Job vector shape:", job_vectors.shape)
+
+
+# Function to calculate resume-job similarity
+def calculate_similarity(resume_text):
+    resume_vector = vectorizer.transform([resume_text])
+
+    similarity_scores = cosine_similarity(
+        resume_vector,
+        job_vectors
+    )[0]
+
+    return similarity_scores
+
+
+print("\nCosine similarity function created successfully.")
+
+
+
+# Load the CareerLens AI skills dictionary
+skills_path = Path("data/processed/skills_dictionary.json")
+
+with open(skills_path, "r", encoding="utf-8") as file:
+    skills_dictionary = json.load(file)
+
+
+# Create a flat list of canonical skill names
+all_skills = []
+
+for category, skills in skills_dictionary.items():
+    for skill in skills:
+        all_skills.append(skill["name"])
+
+
+# Extract skills from any text
+def extract_skills_from_text(text):
+    text_lower = text.lower()
+    extracted = []
+
+    for category, skills in skills_dictionary.items():
+        for skill in skills:
+            skill_name = skill["name"]
+            aliases = [skill_name] + skill.get("aliases", [])
+
+            for alias in aliases:
+                alias_lower = alias.lower().strip()
+
+                # Ignore ambiguous short aliases
+                if alias_lower in {"c", "r", "ai", "go", "cv", "dl", "ml"}:
+                    continue
+
+                pattern = r"(?<!\w)" + re.escape(alias_lower) + r"(?!\w)"
+
+                if re.search(pattern, text_lower):
+                    extracted.append(skill_name)
+                    break
+
+    return sorted(set(extracted))
+
+
+print("\nSkills dictionary loaded successfully.")
+print("Total canonical skills:", len(all_skills))
+
+
+
+# Calculate matching and missing skills
+def calculate_skill_coverage(resume_text, job_text):
+
+    # Extract skills from resume and job description
+    resume_skills = set(extract_skills_from_text(resume_text))
+    required_skills = set(extract_skills_from_text(job_text))
+
+    # Find matching and missing skills
+    matching_skills = resume_skills.intersection(required_skills)
+    missing_skills = required_skills.difference(resume_skills)
+
+    # Calculate skill coverage percentage
+    if len(required_skills) > 0:
+        coverage = (
+            len(matching_skills) / len(required_skills)
+        ) * 100
+    else:
+        coverage = 0.0
+
+    return {
+        "resume_skills": sorted(resume_skills),
+        "required_skills": sorted(required_skills),
+        "matching_skills": sorted(matching_skills),
+        "missing_skills": sorted(missing_skills),
+        "skill_coverage": round(coverage, 2)
+    }
+
+
+print("\nSkill coverage calculation function created successfully.")
+
+
+# Calculate overall job compatibility
+def calculate_compatibility(resume_text, job_index):
+
+    job_text = job_texts[job_index]
+
+    # Calculate text similarity
+    similarity_scores = calculate_similarity(resume_text)
+    text_similarity = similarity_scores[job_index] * 100
+
+    # Calculate skill coverage
+    skill_results = calculate_skill_coverage(
+        resume_text,
+        job_text
+    )
+
+    skill_coverage = skill_results["skill_coverage"]
+
+    # Apply compatibility formula
+    compatibility_score = (
+        0.7 * skill_coverage
+        + 0.3 * text_similarity
+    )
+
+    return {
+        "text_similarity": round(float(text_similarity), 2),
+        "skill_coverage": skill_coverage,
+        "compatibility_score": round(float(compatibility_score), 2),
+        "matching_skills": skill_results["matching_skills"],
+        "missing_skills": skill_results["missing_skills"],
+        "required_skills": skill_results["required_skills"]
+    }
+
+
+print("\nCompatibility scoring function created successfully.")
+
+
+
+# Recommend the best matching jobs
+def recommend_jobs(resume_text, top_n=5):
+
+    recommendations = []
+
+    for index, job in enumerate(jobs):
+
+        scores = calculate_compatibility(
+            resume_text,
+            index
+        )
+
+        recommendations.append({
+            "job_title": job.get("title", "Unknown"),
+            "company": job.get("company", "Unknown"),
+            "location": job.get("location", "Unknown"),
+            "compatibility_score": scores["compatibility_score"],
+            "text_similarity": scores["text_similarity"],
+            "skill_coverage": scores["skill_coverage"],
+            "matching_skills": scores["matching_skills"],
+            "missing_skills": scores["missing_skills"]
+        })
+
+    # Sort by compatibility score, highest first
+    recommendations.sort(
+        key=lambda item: item["compatibility_score"],
+        reverse=True
+    )
+
+    return recommendations[:top_n]
+
+
+print("\nJob recommendation function created successfully.")
+
+
+# Test the complete job matching system
+if __name__ == "__main__":
+
+    sample_resume = """
+    Python Java Machine Learning Data Science
+    TensorFlow Scikit-learn Pandas NumPy
+    Deep Learning NLP Data Analysis
+    Built machine learning projects using Python.
+    Developed predictive models and analyzed datasets.
+    """
+
+    print("\n" + "=" * 55)
+    print("CAREERLENS AI - TOP 5 JOB RECOMMENDATIONS")
+    print("=" * 55)
+
+    results = recommend_jobs(sample_resume, top_n=5)
+
+    for rank, result in enumerate(results, start=1):
+
+        print(f"\n{rank}. {result['job_title']}")
+        print("Company:", result["company"])
+        print("Location:", result["location"])
+
+        print(
+            "Compatibility:",
+            f"{result['compatibility_score']}%"
+        )
+
+        print(
+            "Text Similarity:",
+            f"{result['text_similarity']}%"
+        )
+
+        print(
+            "Skill Coverage:",
+            f"{result['skill_coverage']}%"
+        )
+
+        print("Matching Skills:", result["matching_skills"])
+        print("Missing Skills:", result["missing_skills"])
+
+        print("-" * 55)

@@ -25,3 +25,6 @@ Thumbs.db
 
 # Temporary files
 *.log
+
+# Private/raw resume dataset
+data/raw/

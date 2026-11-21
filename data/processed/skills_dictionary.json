@@ -1,0 +1,681 @@
+{
+    "Programming Languages": [
+        {
+            "name": "Python",
+            "aliases": [
+                "python",
+                "py"
+            ]
+        },
+        {
+            "name": "Java",
+            "aliases": [
+                "java",
+                "core java"
+            ]
+        },
+        {
+            "name": "C",
+            "aliases": [
+                "c language"
+            ]
+        },
+        {
+            "name": "C++",
+            "aliases": [
+                "cpp",
+                "c plus plus"
+            ]
+        },
+        {
+            "name": "JavaScript",
+            "aliases": [
+                "javascript",
+                "js"
+            ]
+        },
+        {
+            "name": "TypeScript",
+            "aliases": [
+                "typescript",
+                "ts"
+            ]
+        },
+        {
+            "name": "C#",
+            "aliases": [
+                "c sharp",
+                "csharp"
+            ]
+        },
+        {
+            "name": "PHP",
+            "aliases": [
+                "php"
+            ]
+        },
+        {
+            "name": "Ruby",
+            "aliases": [
+                "ruby"
+            ]
+        },
+        {
+            "name": "Go",
+            "aliases": [
+                "golang"
+            ]
+        },
+        {
+            "name": "R",
+            "aliases": [
+                "r programming"
+            ]
+        },
+        {
+            "name": "Kotlin",
+            "aliases": [
+                "kotlin"
+            ]
+        },
+        {
+            "name": "Swift",
+            "aliases": [
+                "swift"
+            ]
+        },
+        {
+            "name": "Dart",
+            "aliases": [
+                "dart"
+            ]
+        },
+        {
+            "name": "SQL",
+            "aliases": [
+                "structured query language"
+            ]
+        },
+        {
+            "name": "Bash",
+            "aliases": [
+                "bash scripting",
+                "shell scripting"
+            ]
+        }
+    ],
+    "Frontend Development": [
+        {
+            "name": "HTML",
+            "aliases": [
+                "html5"
+            ]
+        },
+        {
+            "name": "CSS",
+            "aliases": [
+                "css3"
+            ]
+        },
+        {
+            "name": "React",
+            "aliases": [
+                "react.js",
+                "reactjs"
+            ]
+        },
+        {
+            "name": "Angular",
+            "aliases": [
+                "angular.js",
+                "angularjs"
+            ]
+        },
+        {
+            "name": "Vue.js",
+            "aliases": [
+                "vue",
+                "vuejs"
+            ]
+        },
+        {
+            "name": "Next.js",
+            "aliases": [
+                "nextjs"
+            ]
+        },
+        {
+            "name": "Bootstrap",
+            "aliases": [
+                "bootstrap css"
+            ]
+        },
+        {
+            "name": "Tailwind CSS",
+            "aliases": [
+                "tailwind"
+            ]
+        },
+        {
+            "name": "Redux",
+            "aliases": [
+                "redux toolkit"
+            ]
+        },
+        {
+            "name": "jQuery",
+            "aliases": [
+                "jquery"
+            ]
+        }
+    ],
+    "Backend Development": [
+        {
+            "name": "FastAPI",
+            "aliases": [
+                "fast api"
+            ]
+        },
+        {
+            "name": "Django",
+            "aliases": [
+                "django framework"
+            ]
+        },
+        {
+            "name": "Flask",
+            "aliases": [
+                "flask framework"
+            ]
+        },
+        {
+            "name": "Node.js",
+            "aliases": [
+                "nodejs",
+                "node"
+            ]
+        },
+        {
+            "name": "Express.js",
+            "aliases": [
+                "express",
+                "expressjs"
+            ]
+        },
+        {
+            "name": "Spring Boot",
+            "aliases": [
+                "springboot"
+            ]
+        },
+        {
+            "name": "ASP.NET",
+            "aliases": [
+                "asp.net core"
+            ]
+        },
+        {
+            "name": "REST API",
+            "aliases": [
+                "restful api",
+                "rest services"
+            ]
+        },
+        {
+            "name": "GraphQL",
+            "aliases": [
+                "graphql api"
+            ]
+        },
+        {
+            "name": "Microservices",
+            "aliases": [
+                "microservice architecture"
+            ]
+        }
+    ],
+    "Databases": [
+        {
+            "name": "MySQL",
+            "aliases": [
+                "mysql database"
+            ]
+        },
+        {
+            "name": "PostgreSQL",
+            "aliases": [
+                "postgres",
+                "postgresql database"
+            ]
+        },
+        {
+            "name": "MongoDB",
+            "aliases": [
+                "mongodb database"
+            ]
+        },
+        {
+            "name": "SQLite",
+            "aliases": [
+                "sqlite database"
+            ]
+        },
+        {
+            "name": "Oracle Database",
+            "aliases": [
+                "oracle db"
+            ]
+        },
+        {
+            "name": "Microsoft SQL Server",
+            "aliases": [
+                "sql server",
+                "mssql"
+            ]
+        },
+        {
+            "name": "Redis",
+            "aliases": [
+                "redis cache"
+            ]
+        },
+        {
+            "name": "Firebase",
+            "aliases": [
+                "google firebase"
+            ]
+        },
+        {
+            "name": "Cassandra",
+            "aliases": [
+                "apache cassandra"
+            ]
+        },
+        {
+            "name": "Database Management",
+            "aliases": [
+                "dbms",
+                "database management systems"
+            ]
+        }
+    ],
+    "AI and Machine Learning": [
+        {
+            "name": "Machine Learning",
+            "aliases": [
+                "ml"
+            ]
+        },
+        {
+            "name": "Deep Learning",
+            "aliases": [
+                "dl"
+            ]
+        },
+        {
+            "name": "Artificial Intelligence",
+            "aliases": [
+                "ai"
+            ]
+        },
+        {
+            "name": "Natural Language Processing",
+            "aliases": [
+                "nlp"
+            ]
+        },
+        {
+            "name": "Computer Vision",
+            "aliases": [
+                "cv"
+            ]
+        },
+        {
+            "name": "TensorFlow",
+            "aliases": [
+                "tensorflow framework"
+            ]
+        },
+        {
+            "name": "PyTorch",
+            "aliases": [
+                "pytorch framework"
+            ]
+        },
+        {
+            "name": "Scikit-learn",
+            "aliases": [
+                "sklearn"
+            ]
+        },
+        {
+            "name": "Keras",
+            "aliases": [
+                "keras framework"
+            ]
+        },
+        {
+            "name": "OpenCV",
+            "aliases": [
+                "opencv library"
+            ]
+        },
+        {
+            "name": "Pandas",
+            "aliases": [
+                "pandas library"
+            ]
+        },
+        {
+            "name": "NumPy",
+            "aliases": [
+                "numpy library"
+            ]
+        },
+        {
+            "name": "Matplotlib",
+            "aliases": [
+                "matplotlib library"
+            ]
+        },
+        {
+            "name": "Generative AI",
+            "aliases": [
+                "genai"
+            ]
+        },
+        {
+            "name": "Large Language Models",
+            "aliases": [
+                "llm",
+                "llms"
+            ]
+        },
+        {
+            "name": "Data Preprocessing",
+            "aliases": [
+                "data cleaning"
+            ]
+        },
+        {
+            "name": "Feature Engineering",
+            "aliases": [
+                "feature extraction"
+            ]
+        },
+        {
+            "name": "Model Evaluation",
+            "aliases": [
+                "model validation"
+            ]
+        }
+    ],
+    "Cloud and DevOps": [
+        {
+            "name": "AWS",
+            "aliases": [
+                "amazon web services"
+            ]
+        },
+        {
+            "name": "Microsoft Azure",
+            "aliases": [
+                "azure cloud"
+            ]
+        },
+        {
+            "name": "Google Cloud Platform",
+            "aliases": [
+                "gcp"
+            ]
+        },
+        {
+            "name": "Docker",
+            "aliases": [
+                "docker containers"
+            ]
+        },
+        {
+            "name": "Kubernetes",
+            "aliases": [
+                "k8s"
+            ]
+        },
+        {
+            "name": "Jenkins",
+            "aliases": [
+                "jenkins ci"
+            ]
+        },
+        {
+            "name": "GitHub Actions",
+            "aliases": [
+                "github ci cd"
+            ]
+        },
+        {
+            "name": "CI/CD",
+            "aliases": [
+                "continuous integration",
+                "continuous deployment"
+            ]
+        },
+        {
+            "name": "Linux",
+            "aliases": [
+                "linux operating system"
+            ]
+        },
+        {
+            "name": "Git",
+            "aliases": [
+                "git version control"
+            ]
+        },
+        {
+            "name": "GitHub",
+            "aliases": [
+                "github repository"
+            ]
+        },
+        {
+            "name": "Terraform",
+            "aliases": [
+                "terraform iac"
+            ]
+        }
+    ],
+    "Data and Analytics": [
+        {
+            "name": "Data Analysis",
+            "aliases": [
+                "data analytics"
+            ]
+        },
+        {
+            "name": "Data Visualization",
+            "aliases": [
+                "data viz"
+            ]
+        },
+        {
+            "name": "Microsoft Excel",
+            "aliases": [
+                "excel",
+                "ms excel"
+            ]
+        },
+        {
+            "name": "Power BI",
+            "aliases": [
+                "powerbi"
+            ]
+        },
+        {
+            "name": "Tableau",
+            "aliases": [
+                "tableau software"
+            ]
+        },
+        {
+            "name": "Apache Spark",
+            "aliases": [
+                "spark"
+            ]
+        },
+        {
+            "name": "ETL",
+            "aliases": [
+                "extract transform load"
+            ]
+        },
+        {
+            "name": "Statistics",
+            "aliases": [
+                "statistical analysis"
+            ]
+        },
+        {
+            "name": "Big Data",
+            "aliases": [
+                "big data analytics"
+            ]
+        }
+    ],
+    "Software Engineering": [
+        {
+            "name": "Object-Oriented Programming",
+            "aliases": [
+                "oop"
+            ]
+        },
+        {
+            "name": "Data Structures",
+            "aliases": [
+                "data structures"
+            ]
+        },
+        {
+            "name": "Algorithms",
+            "aliases": [
+                "algorithm design"
+            ]
+        },
+        {
+            "name": "Software Development Life Cycle",
+            "aliases": [
+                "sdlc"
+            ]
+        },
+        {
+            "name": "Agile",
+            "aliases": [
+                "agile methodology"
+            ]
+        },
+        {
+            "name": "Scrum",
+            "aliases": [
+                "scrum framework"
+            ]
+        },
+        {
+            "name": "Unit Testing",
+            "aliases": [
+                "unit test"
+            ]
+        },
+        {
+            "name": "Integration Testing",
+            "aliases": [
+                "integration test"
+            ]
+        },
+        {
+            "name": "Selenium",
+            "aliases": [
+                "selenium webdriver"
+            ]
+        },
+        {
+            "name": "Postman",
+            "aliases": [
+                "postman api testing"
+            ]
+        },
+        {
+            "name": "Jest",
+            "aliases": [
+                "jest testing"
+            ]
+        },
+        {
+            "name": "Pytest",
+            "aliases": [
+                "pytest framework"
+            ]
+        },
+        {
+            "name": "Debugging",
+            "aliases": [
+                "code debugging"
+            ]
+        },
+        {
+            "name": "System Design",
+            "aliases": [
+                "software architecture"
+            ]
+        }
+    ],
+    "Soft Skills": [
+        {
+            "name": "Communication",
+            "aliases": [
+                "communication skills"
+            ]
+        },
+        {
+            "name": "Problem Solving",
+            "aliases": [
+                "problem-solving"
+            ]
+        },
+        {
+            "name": "Teamwork",
+            "aliases": [
+                "team collaboration"
+            ]
+        },
+        {
+            "name": "Leadership",
+            "aliases": [
+                "team leadership"
+            ]
+        },
+        {
+            "name": "Time Management",
+            "aliases": [
+                "time management skills"
+            ]
+        },
+        {
+            "name": "Critical Thinking",
+            "aliases": [
+                "analytical thinking"
+            ]
+        },
+        {
+            "name": "Adaptability",
+            "aliases": [
+                "flexibility"
+            ]
+        },
+        {
+            "name": "Creativity",
+            "aliases": [
+                "creative thinking"
+            ]
+        }
+    ]
+}
