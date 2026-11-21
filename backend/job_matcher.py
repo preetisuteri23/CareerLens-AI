@@ -191,6 +191,54 @@ def calculate_compatibility(resume_text, job_index):
 
 print("\nCompatibility scoring function created successfully.")
 
+# Skill learning recommendations
+skill_learning_resources = {
+    "Python": "Learn Python fundamentals, data structures and OOP.",
+    "Java": "Study Java fundamentals, OOP and collections.",
+    "SQL": "Practice SQL queries, joins and database operations.",
+    "Django": "Learn Django fundamentals and REST API development.",
+    "Flask": "Learn Flask routing, APIs and backend development.",
+    "React": "Study React components, hooks and state management.",
+    "JavaScript": "Practice JavaScript fundamentals and ES6 features.",
+    "Machine Learning": "Study supervised learning, model training and evaluation.",
+    "Deep Learning": "Learn neural networks and deep learning frameworks.",
+    "TensorFlow": "Practice building and training models with TensorFlow.",
+    "Scikit-learn": "Learn preprocessing, model selection and evaluation.",
+    "Pandas": "Practice data cleaning and manipulation using Pandas.",
+    "NumPy": "Study numerical computing and array operations.",
+    "Statistics": "Learn descriptive statistics and probability.",
+    "Data Analysis": "Practice exploratory data analysis.",
+    "Docker": "Learn containerization and Docker workflows.",
+    "Kubernetes": "Study container orchestration.",
+    "AWS": "Learn cloud fundamentals and core AWS services.",
+    "Git": "Practice version control, branching and collaboration.",
+    "Algorithms": "Study searching, sorting and algorithm complexity.",
+    "OpenCV": "Learn image processing and computer vision.",
+    "Feature Engineering": "Practice feature selection and transformation.",
+    "Model Evaluation": "Study accuracy, precision, recall and F1-score.",
+    "Microservices": "Learn microservice architecture and API communication.",
+    "Agile": "Study Agile principles, Scrum and sprint management."
+}
+
+
+def generate_skill_recommendations(missing_skills):
+    recommendations = []
+
+    for skill in missing_skills:
+        recommendation = skill_learning_resources.get(
+            skill,
+            f"Explore the fundamentals and practical applications of {skill}."
+        )
+
+        recommendations.append({
+            "skill": skill,
+            "recommendation": recommendation
+        })
+
+    return recommendations
+
+
+print("\nSkill learning recommendation function created successfully.")
 
 
 # Recommend the best matching jobs
@@ -213,7 +261,10 @@ def recommend_jobs(resume_text, top_n=5):
             "text_similarity": scores["text_similarity"],
             "skill_coverage": scores["skill_coverage"],
             "matching_skills": scores["matching_skills"],
-            "missing_skills": scores["missing_skills"]
+            "missing_skills": scores["missing_skills"],
+            "learning_recommendations": generate_skill_recommendations(
+                    scores["missing_skills"]
+            )
         })
 
     # Sort by compatibility score, highest first
@@ -269,4 +320,10 @@ if __name__ == "__main__":
         print("Matching Skills:", result["matching_skills"])
         print("Missing Skills:", result["missing_skills"])
 
+        print("Learning Recommendations:")
+
+        for item in result["learning_recommendations"]:
+            print(f"- {item['skill']}: {item['recommendation']}")
         print("-" * 55)
+
+
